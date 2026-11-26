@@ -523,6 +523,80 @@
         .results-match-meta { font-size:11px; color:#64748b; margin-top:4px; }
 
     </style>
+
+    <style id="tema-nuevo">
+    :root{--bg:#1a060c;--surface:#280a13;--surface-2:#37101c;--line:#5e2334;--text:#fff5f2;--muted:#d3aab0;
+          --primary:#ffcf4a;--accent:#ffcf4a;--pink:#c92a52;--violet:#8a1538;--cyan:#ffa38f;--gold:#ffd23f;
+          --danger:#ff4d6d;--warning:#ffb020;--success:#2ee88a;color-scheme:dark}
+    body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);padding:12px 10px 100px;
+         background:radial-gradient(600px 400px at 0% 0%,#8a1538aa,transparent 70%),radial-gradient(500px 400px at 100% 20%,#b0224a66,transparent 70%),var(--bg);
+         background-attachment:fixed;min-height:100vh}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 20px 50px #0008}
+    #auth-ui img{border-radius:18px!important}
+    .inner-card,.market-section,.admin-section,.vote-box{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;color:var(--text)}
+    .inner-card .market-section{background:transparent;border:0;padding:4px 0}
+    h3,h4{letter-spacing:-.01em}
+    #user-display{font-size:22px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--gold),var(--cyan));background-size:300% 100%;
+        -webkit-background-clip:text;background-clip:text;color:transparent;animation:flujo 6s linear infinite}
+    input,select,textarea{background:#17050a;color:var(--text);border:1px solid var(--line);border-radius:14px}
+    input:focus,select:focus{outline:2px solid var(--cyan);border-color:transparent}
+    button{background:linear-gradient(120deg,var(--violet),var(--pink));border-radius:14px;letter-spacing:.02em;transition:transform .15s,filter .2s,box-shadow .2s}
+    button:active:not(:disabled){transform:scale(.95)}
+    .btn-secondary{background:var(--surface-2);border:1px solid var(--line)}
+    .btn-success{background:linear-gradient(120deg,#ffcf4a,#ff9f2e);color:#2a0710}
+    .btn-warning{background:linear-gradient(120deg,var(--gold),#ff8a3d);color:#201000}
+    #btn-apostar:not(:disabled){background-size:200% 100%;background-image:linear-gradient(110deg,#ffcf4a 30%,#fff 45%,#ff9f2e 60%);animation:brillo 2.2s linear infinite;box-shadow:0 8px 30px #ffcf4a55}
+    #status-creditos{background:linear-gradient(120deg,#7a0f30,#b8254b)!important;border:0;text-align:center;font-size:17px}
+    #num-creditos{display:inline-block;font-size:30px;font-weight:900;color:var(--gold);vertical-align:-3px;margin-left:6px}
+    #reclamar-ui{background:linear-gradient(120deg,var(--gold),#ff8a3d)!important;animation:latido 1.8s ease-in-out infinite}
+    .notice-info{background:#3d1522;color:#ffd9d0}.notice-danger{background:#44152a;color:#ffb3c1}.notice-success{background:#0f3a2a;color:#b4ffd6}
+    #countdown-info{font-size:17px!important;font-variant-numeric:tabular-nums}
+    #countdown-info.urgente{animation:latido 1s ease-in-out infinite}
+    .match-current-card{border:0;border-radius:22px;background:linear-gradient(140deg,#4d0c1f,#8a1538);box-shadow:inset 0 0 0 1px #ffffff1f}
+    .match-current-head{background:linear-gradient(90deg,var(--violet),var(--pink))}
+    .match-versus{font-size:20px}.match-versus .vs{background:var(--gold);color:#201000;font-weight:900;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+    .match-meta,.match-versus .vs{ }.match-meta,.results-match-meta,.player-last5,.admin-odd-player{color:var(--muted)}
+    .market-section>h3,.market-group-title,summary{color:var(--cyan)!important}
+    .market-card{background:#1f0810;border:1px solid var(--line);border-radius:16px;transition:transform .15s,border-color .2s}
+    .market-card:hover{border-color:var(--cyan)}
+    .market-card.selected{background:linear-gradient(120deg,#ffcf4a,#ff9f2e);color:#2a0710;border-color:transparent;box-shadow:0 0 22px #ffcf4a66}
+    .odd{background:#4a1626;color:var(--gold);border-radius:10px;font-variant-numeric:tabular-nums}
+    .market-card.selected .odd{background:#2a0710;color:#ffcf4a}
+    .player-category,.admin-odds-group,.exact-score-box,.result-row,.results-match-card,.bet-card{background:#1f0810!important;border:1px solid var(--line);border-radius:16px}
+    .player-category-title,.admin-odds-title{background:linear-gradient(90deg,#6d1029,#a81f45);color:#fff}
+    table,.player-category-table{background:transparent}
+    th,.player-category-table th,.info-table-user th{background:#4a1626;color:#ffe6e0;border-color:var(--line)}
+    td,.player-category-table td,.player-category-table th,.admin-odd-row,.slip-line,.ranking-line{border-color:var(--line)}
+    .player-odd-btn{background:#37101c;color:var(--gold);border:1px solid var(--line)}
+    .player-odd-btn.selected{background:linear-gradient(120deg,#ffcf4a,#ff9f2e);color:#2a0710;border-color:transparent;box-shadow:0 0 18px #ffcf4a66}
+    .pop{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+    .summary-box{background:linear-gradient(120deg,#4a1a14,#5c0f28)}
+    .summary-row b{color:var(--gold)}
+    .remove-selection{background:var(--danger)}
+    .status-pendiente{background:var(--gold);color:#201000}.status-ganada{background:var(--success);color:#04200f}.status-perdida{background:var(--danger);color:#2b0008}
+    .ranking-line{background:var(--surface-2);border:0;border-radius:14px;margin:7px 0;padding:12px}
+    .ranking-line b{color:var(--gold)}
+    .ranking-line:nth-child(1){background:linear-gradient(90deg,#b8860b,#6b4a00)}
+    .ranking-line:nth-child(2){background:linear-gradient(90deg,#6f7890,#3a4055)}
+    .ranking-line:nth-child(3){background:linear-gradient(90deg,#9a5a2c,#523016)}
+    .ranking-line:nth-child(-n+3) b{color:#fff}
+    .ranking-line:nth-child(1) b::before{content:"👑 "}
+    .player-category-table{min-width:0}.player-category-table th:first-child{min-width:0}.player-category-table td:first-child{white-space:normal}
+    .player-odd-btn{min-width:48px}
+    #barra-boleto{position:fixed;left:50%;bottom:12px;transform:translate(-50%,160%);width:min(500px,calc(100% - 24px));margin:0;z-index:20;
+        display:flex;justify-content:space-between;align-items:center;visibility:hidden;box-shadow:0 10px 35px #000000aa;transition:transform .35s cubic-bezier(.3,1.4,.5,1),visibility .35s}
+    #barra-boleto.visible{transform:translate(-50%,0);visibility:visible}
+    #barra-boleto b{font-size:21px;color:var(--gold)}
+    .entrada>*{animation:entrar .5s ease backwards}
+    .entrada>*:nth-child(2){animation-delay:.05s}.entrada>*:nth-child(3){animation-delay:.1s}.entrada>*:nth-child(4){animation-delay:.15s}
+    .entrada>*:nth-child(5){animation-delay:.2s}.entrada>*:nth-child(n+6){animation-delay:.25s}
+    @keyframes entrar{from{opacity:0;transform:translateY(18px)}}
+    @keyframes pop{40%{transform:scale(1.12)}}
+    @keyframes latido{50%{transform:scale(1.03)}}
+    @keyframes flujo{to{background-position:300% 0}}
+    @keyframes brillo{to{background-position:-200% 0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
 </head>
 <body>
     <div id="auth-ui" class="card">
@@ -570,23 +644,23 @@
             <input type="text" id="adm-rival" placeholder="Nombre del equipo rival">
             <label style="font-size:12px; font-weight:bold; display:block;">Cierre de apuestas</label>
             <input type="datetime-local" id="adm-cierre-apuestas">
-            <details id="adm-jugadores-checklist" style="margin:10px 0; padding:10px; border:1px solid #cbd5e1; border-radius:10px; background:#f8fafc;">
+            <details id="adm-jugadores-checklist" style="margin:10px 0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2);">
                 <summary style="cursor:pointer; font-weight:bold; font-size:13px;">👥 JUGADORES QUE JUEGAN ESTA JORNADA</summary>
-                <p style="font-size:12px; color:#64748b; margin:7px 0;">Marca únicamente a los jugadores que van a disputar el partido. Solo se generarán cuotas para ellos.</p>
+                <p style="font-size:12px; color:var(--muted); margin:7px 0;">Marca únicamente a los jugadores que van a disputar el partido. Solo se generarán cuotas para ellos.</p>
                 <div class="row" style="margin-bottom:8px;">
                     <button type="button" onclick="seleccionarTodosJugadoresJornada(true)" style="background:#16a34a;">SELECCIONAR TODOS</button>
                     <button type="button" onclick="seleccionarTodosJugadoresJornada(false)" style="background:#64748b;">NINGUNO</button>
                 </div>
                 <div id="adm-jugadores-jornada-lista" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:6px;"></div>
-                <div id="adm-jugadores-jornada-contador" style="font-size:12px; font-weight:bold; margin-top:8px; color:#334155;"></div>
+                <div id="adm-jugadores-jornada-contador" style="font-size:12px; font-weight:bold; margin-top:8px; color:var(--muted);"></div>
             </details>
             <button onclick="lanzarNuevaJornada()" style="background:#2563eb;">CREAR JORNADA Y GENERAR CUOTAS</button>
             <button onclick="habilitarCreditos()" style="background:#8b5cf6;">🔓 HABILITAR RECARGA DE CRÉDITOS</button>
             <div id="admin-jornada-resumen"></div>
 
-            <div id="admin-control-cierre" class="hidden" style="margin-top:12px; padding:12px; border:1px solid #cbd5e1; border-radius:10px; background:#f8fafc;">
+            <div id="admin-control-cierre" class="hidden" style="margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2);">
                 <strong style="font-size:13px;">Control de cierre de apuestas</strong>
-                <p style="font-size:12px; color:#64748b; margin:5px 0 8px;">Puedes corregir la fecha de cierre o cerrar las apuestas inmediatamente.</p>
+                <p style="font-size:12px; color:var(--muted); margin:5px 0 8px;">Puedes corregir la fecha de cierre o cerrar las apuestas inmediatamente.</p>
                 <label style="font-size:12px; font-weight:bold; display:block;">Nueva fecha de cierre</label>
                 <input type="datetime-local" id="adm-nuevo-cierre-apuestas">
                 <div class="row" style="margin-top:8px;">
@@ -650,7 +724,7 @@
             <button onclick="eliminarJugador()" class="btn-del">ELIMINAR JUGADOR</button>
         </div>
 
-        <button onclick="location.reload()" style="background:black;">CERRAR PANEL</button>
+        <button onclick="cerrarAdmin()" style="background:black;">CERRAR PANEL</button>
     </div>
 
     <div id="game-ui" class="card hidden">
@@ -661,7 +735,7 @@
             <button onclick="reclamar()" style="background:black;">RECIBIR 5 CRÉDITOS</button>
         </div>
 
-        <div id="status-creditos" class="vote-box" style="background:#e8f5e9;">
+        <div id="status-creditos" class="vote-box" style="background:var(--surface-2);">
             <b>Mis créditos: <span id="num-creditos">0</span></b>
         </div>
 
@@ -679,9 +753,9 @@
             </details>
         </div>
 
-        <div id="pronostico-exacto-ui" class="inner-card" style="background:#fff7ed; border-color:#fdba74;">
+        <div id="pronostico-exacto-ui" class="inner-card" style="background:var(--surface-2); border-color:var(--line);">
             <h3 style="margin-top:0;">🎯 RESULTADO EXACTO · PREMIO FIJO 50 PUNTOS</h3>
-            <div style="font-size:12px; color:#7c2d12; margin-bottom:10px;">Este pronóstico es independiente de tu boleto: no consume créditos, no multiplica la cuota y puedes participar aunque no hagas ninguna apuesta.</div>
+            <div style="font-size:12px; color:#ffc98a; margin-bottom:10px;">Este pronóstico es independiente de tu boleto: no consume créditos, no multiplica la cuota y puedes participar aunque no hagas ninguna apuesta.</div>
             <div id="pronostico-exacto-content"></div>
         </div>
 
@@ -690,13 +764,13 @@
             <div id="mercados-content"></div>
         </div>
 
-        <div id="boleto-ui" class="vote-box" style="background:#eefdf5;">
+        <div id="boleto-ui" class="vote-box" style="background:var(--surface-2);">
             <h3 style="margin-top:0;">🎟️ TU BOLETO</h3>
-            <div style="font-size:12px; color:#475569; margin-bottom:8px;">Selecciona tus mercados y verás inmediatamente cada elección, su cuota y la cuota total de la combinación. Apuesta fija de 5 créditos.</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Selecciona tus mercados y verás inmediatamente cada elección, su cuota y la cuota total de la combinación. Apuesta fija de 5 créditos.</div>
             <div id="boleto-selecciones"></div>
-            <div id="stake-container" style="margin:10px 0; padding:10px; background:#fff; border-radius:8px; border:1px solid #d1d5db;">
+            <div id="stake-container" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--line);">
                 <strong style="font-size:13px;">Apuesta fija: 5 créditos</strong>
-                <div style="font-size:12px; color:#64748b; margin-top:4px;">Solo puedes realizar una apuesta de 5 créditos por jornada.</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:4px;">Solo puedes realizar una apuesta de 5 créditos por jornada.</div>
             </div>
             <div id="boleto-resumen" class="summary-box hidden"></div>
             <button id="btn-apostar" onclick="confirmarApuesta()" class="btn-success" disabled>CONFIRMAR APUESTA</button>
@@ -706,7 +780,7 @@
             <h3 style="margin-top:0;">🧾 MIS APUESTAS</h3>
             <div id="mis-apuestas"></div>
 
-            <details id="historial-apuestas-box" style="margin-top:14px; border-top:1px solid #d1d5db; padding-top:12px;">
+            <details id="historial-apuestas-box" style="margin-top:14px; border-top:1px solid var(--line); padding-top:12px;">
                 <summary style="cursor:pointer; font-weight:900; color:var(--primary); user-select:none;">
                     📜 VER HISTORIAL DE APUESTAS <span id="historial-apuestas-contador"></span>
                 </summary>
@@ -728,7 +802,7 @@
             </div>
         </div>
 
-        <div class="inner-card" style="background:#fffde7;">
+        <div class="inner-card" style="background:var(--surface-2);">
             <h3>📊 ESTADÍSTICAS</h3>
             <div class="table-wrap">
                 <table class="info-table-user">
@@ -770,7 +844,7 @@
         let partidosHistoricos = [];
         let pronosticoExactoActual = null;
         // Conserva el marcador que el usuario está escribiendo aunque la app se refresque.
-        let marcadorExactoBorrador = { equipo: 0, rival: 0 };
+        let marcadorExactoBorrador = null;
 
         function escapeHtml(valor) {
             return String(valor ?? '')
@@ -811,9 +885,7 @@
             miNombre = normalizarUsuario(document.getElementById('username').value);
             if (!miNombre) return alert('Introduce tu usuario de Instagram.');
 
-            const { error } = await sb
-                .from('jugadores')
-                .upsert({ nombre: miNombre }, { onConflict: 'nombre' });
+            const { error } = await sb.rpc('registrar_jugador', { p_nombre: miNombre });
 
             if (error) return alert('No se pudo acceder: ' + error.message);
 
@@ -823,15 +895,33 @@
             iniciar();
         }
 
-        function accesoAdmin() {
-            if (prompt('Clave:') === 'idemodetronia') {
-                esAdmin = true;
-                document.getElementById('auth-ui').classList.add('hidden');
-                document.getElementById('admin-ui').classList.remove('hidden');
-                document.getElementById('game-ui').classList.remove('hidden');
-                document.getElementById('user-display').innerText = 'Vista de administrador';
-                iniciar();
+        async function accesoAdmin() {
+            const email = (prompt('Email de administrador:') || '').trim();
+            if (!email) return;
+            const password = prompt('Contraseña de administrador:') || '';
+            if (!password) return;
+
+            const { error: authError } = await sb.auth.signInWithPassword({ email, password });
+            if (authError) return alert('Credenciales de administrador incorrectas.');
+
+            const { data: autorizado, error: adminError } = await sb.rpc('es_admin_actual');
+            if (adminError || autorizado !== true) {
+                await sb.auth.signOut();
+                return alert('Esta cuenta no está autorizada como administrador.');
             }
+
+            esAdmin = true;
+            miNombre = '';
+            document.getElementById('auth-ui').classList.add('hidden');
+            document.getElementById('admin-ui').classList.remove('hidden');
+            document.getElementById('game-ui').classList.remove('hidden');
+            document.getElementById('user-display').innerText = 'Vista de administrador';
+            iniciar();
+        }
+
+        async function cerrarAdmin() {
+            await sb.auth.signOut();
+            location.reload();
         }
 
         async function iniciar() {
@@ -840,6 +930,7 @@
         }
 
         async function refrescar() {
+            const scrollMercados = [...document.querySelectorAll('.player-table-wrap')].map(el => el.scrollLeft);
             const basePromises = [
                 sb.from('estadisticas').select('*').order('sujeto'),
                 sb.from('jugadores').select('*').order('puntos', { ascending: false }),
@@ -947,6 +1038,9 @@
             renderResultadosPartidos();
             renderPronosticoExacto();
             renderMercados();
+            [...document.querySelectorAll('.player-table-wrap')].forEach((el, i) => {
+                if (Number.isFinite(scrollMercados[i])) el.scrollLeft = scrollMercados[i];
+            });
             renderBoleto();
             renderMisApuestas();
 
@@ -1109,8 +1203,9 @@
                             <div class="results-match-score">${numero(p.goles_equipo)} - ${numero(p.goles_rival)}</div>
                         </div>
                         <div class="results-match-meta">Tarjetas: Detrónia ${numero(p.tarjetas_equipo)} · ${escapeHtml(p.rival || 'Rival')} ${numero(p.tarjetas_rival)}</div>
+                        <div class="results-match-meta">Córners: Detrónia ${p.corners_equipo == null ? '—' : numero(p.corners_equipo)} · ${escapeHtml(p.rival || 'Rival')} ${p.corners_rival == null ? '—' : numero(p.corners_rival)}</div>
                     </div>`).join('')
-                : '<p style="font-size:13px; color:#64748b;">Todavía no hay partidos finalizados.</p>';
+                : '<p style="font-size:13px; color:var(--muted);">Todavía no hay partidos finalizados.</p>';
         }
 
         function renderPronosticoExacto() {
@@ -1127,28 +1222,40 @@
             }
 
             const cerrado = apuestasCerradas();
-            const ge = pronosticoExactoActual ? numero(pronosticoExactoActual.goles_equipo) : 0;
-            const gr = pronosticoExactoActual ? numero(pronosticoExactoActual.goles_rival) : 0;
+            if (!marcadorExactoBorrador) {
+                marcadorExactoBorrador = pronosticoExactoActual
+                    ? { equipo: numero(pronosticoExactoActual.goles_equipo), rival: numero(pronosticoExactoActual.goles_rival) }
+                    : { equipo: 0, rival: 0 };
+            }
+            const ge = numero(marcadorExactoBorrador.equipo);
+            const gr = numero(marcadorExactoBorrador.rival);
             const rival = escapeHtml(jornadaActual.rival || 'Rival');
             const estado = pronosticoExactoActual
-                ? `<div style="font-size:12px;margin-top:8px;color:#7c2d12;"><b>Tu pronóstico guardado:</b> Detrónia ${ge}-${gr} ${rival}${pronosticoExactoActual.acertado === true ? ' · ✅ +50 puntos' : pronosticoExactoActual.acertado === false ? ' · ❌ 0 puntos' : ''}</div>`
-                : '<div style="font-size:12px;margin-top:8px;color:#7c2d12;">Aún no has enviado un pronóstico.</div>';
+                ? `<div style="font-size:12px;margin-top:8px;color:#ffc98a;"><b>Tu pronóstico guardado:</b> Detrónia ${ge}-${gr} ${rival}${pronosticoExactoActual.acertado === true ? ' · ✅ +50 puntos' : pronosticoExactoActual.acertado === false ? ' · ❌ 0 puntos' : ''}</div>`
+                : '<div style="font-size:12px;margin-top:8px;color:#ffc98a;">Aún no has enviado un pronóstico.</div>';
 
             cont.innerHTML = `
                 <div class="exact-score-box">
                     <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Detrónia vs ${rival}</div>
                     <div class="exact-score-row">
-                        <input id="pronostico-ge" type="number" min="0" max="20" value="${ge}" ${cerrado ? 'disabled' : ''}>
+                        <input id="pronostico-ge" type="number" min="0" max="20" value="${ge}" oninput="actualizarBorradorPronostico()" ${cerrado ? 'disabled' : ''}>
                         <b>-</b>
-                        <input id="pronostico-gr" type="number" min="0" max="20" value="${gr}" ${cerrado ? 'disabled' : ''}>
+                        <input id="pronostico-gr" type="number" min="0" max="20" value="${gr}" oninput="actualizarBorradorPronostico()" ${cerrado ? 'disabled' : ''}>
                     </div>
                     <button onclick="guardarPronosticoExacto()" class="btn-success" ${cerrado ? 'disabled' : ''}>
                         ${pronosticoExactoActual ? 'ACTUALIZAR PRONÓSTICO' : 'GUARDAR PRONÓSTICO'}
                     </button>
-                    ${cerrado ? '<div style="font-size:12px;margin-top:7px;color:#b91c1c;font-weight:700;">El plazo está cerrado: el pronóstico ya no se puede modificar.</div>' : ''}
+                    ${cerrado ? '<div style="font-size:12px;margin-top:7px;color:#ff8f9c;font-weight:700;">El plazo está cerrado: el pronóstico ya no se puede modificar.</div>' : ''}
                     ${estado}
                 </div>
             `;
+        }
+
+        function actualizarBorradorPronostico() {
+            marcadorExactoBorrador = {
+                equipo: numero(document.getElementById('pronostico-ge')?.value),
+                rival: numero(document.getElementById('pronostico-gr')?.value)
+            };
         }
 
         async function guardarPronosticoExacto() {
@@ -1169,6 +1276,9 @@
             });
             if (error) return alert('No se pudo guardar el pronóstico: ' + error.message);
 
+            marcadorExactoBorrador = { equipo: ge, rival: gr };
+            confeti();
+            await new Promise(r => setTimeout(r, 900));
             alert('Pronóstico guardado. Si aciertas el marcador exacto recibirás 50 puntos.');
             await refrescar();
         }
@@ -1276,7 +1386,7 @@
                 return `
                     <div class="market-card ${seleccionado ? 'selected' : ''} ${cerradas ? 'disabled' : ''}"
                          onclick="toggleMercado(${Number(m.id)})">
-                        <span>${m.tipo_evento === 'total_goles' || m.tipo_evento === 'total_tarjetas' ? escapeHtml(Number(m.linea) === 3.5 ? '4 o más' : `+${m.linea}`) : escapeHtml(m.descripcion)}</span>
+                        <span>${['total_goles','total_tarjetas','corners_equipo','corners_rival'].includes(m.tipo_evento) ? escapeHtml((['total_goles','total_tarjetas'].includes(m.tipo_evento) && Number(m.linea) === 3.5) ? '4 o más' : `+${m.linea}`) : escapeHtml(m.descripcion)}</span>
                         <span class="odd">${cuotaTexto(cuotaEfectiva(m))}</span>
                     </div>
                 `;
@@ -1447,7 +1557,9 @@
                 ['Ambos equipos marcan', partido.filter(m => m.tipo_evento === 'ambos_marcan')],
                 ['Ambos equipos reciben tarjeta', partido.filter(m => m.tipo_evento === 'ambos_tarjeta')],
                 ['Total de goles', partido.filter(m => m.tipo_evento === 'total_goles' && m.opcion === 'mas' && [0.5,1.5,2.5,3.5].includes(Number(m.linea))).sort((a,b)=>Number(a.linea)-Number(b.linea))],
-                ['Total de tarjetas', partido.filter(m => m.tipo_evento === 'total_tarjetas' && m.opcion === 'mas' && [0.5,1.5,2.5,3.5].includes(Number(m.linea))).sort((a,b)=>Number(a.linea)-Number(b.linea))]
+                ['Total de tarjetas', partido.filter(m => m.tipo_evento === 'total_tarjetas' && m.opcion === 'mas' && [0.5,1.5,2.5,3.5].includes(Number(m.linea))).sort((a,b)=>Number(a.linea)-Number(b.linea))],
+                ['Córners de Detrónia', partido.filter(m => m.tipo_evento === 'corners_equipo' && m.opcion === 'mas' && [2.5,4.5,6.5,8.5].includes(Number(m.linea))).sort((a,b)=>Number(a.linea)-Number(b.linea))],
+                [`Córners de ${escapeHtml(jornadaActual?.rival || 'Rival')}`, partido.filter(m => m.tipo_evento === 'corners_rival' && m.opcion === 'mas' && [2.5,4.5,6.5,8.5].includes(Number(m.linea))).sort((a,b)=>Number(a.linea)-Number(b.linea))]
             ];
 
 
@@ -1472,7 +1584,7 @@
             const htmlJugadores = `
                 <div class="market-section">
                     <h3>👟 Jugadores</h3>
-                    <p style="font-size:12px;color:#64748b;margin:0 0 8px;">Pulsa directamente sobre cualquier cuota para añadirla a tu boleto.</p>
+                    <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">Pulsa directamente sobre cualquier cuota para añadirla a tu boleto.</p>
                     ${jugadores.length
                         ? renderMercadosJugadores(jugadores)
                         : '<div class="notice notice-info">No hay mercados de jugadores disponibles.</div>'}
@@ -1566,6 +1678,21 @@
             }
 
             const seleccionadas = mercadosElegidos();
+
+            // Evita una combinación imposible antes de enviarla a Supabase:
+            // "Jugador marca: No" + cualquier línea de goles del mismo jugador.
+            const contradiccionNoMarcaGoles = seleccionadas.some(m =>
+                m.jugador && nuevo.jugador && m.jugador === nuevo.jugador && (
+                    (m.tipo_evento === 'jugador_marca' && m.opcion === 'no' &&
+                     nuevo.tipo_evento === 'goles_jugador' && nuevo.opcion === 'mas') ||
+                    (nuevo.tipo_evento === 'jugador_marca' && nuevo.opcion === 'no' &&
+                     m.tipo_evento === 'goles_jugador' && m.opcion === 'mas')
+                )
+            );
+            if (contradiccionNoMarcaGoles) {
+                return alert('No puedes combinar "no marca" con goles del mismo jugador.');
+            }
+
             const mismoGrupo = seleccionadas.find(m => m.grupo_incompatibilidad === nuevo.grupo_incompatibilidad);
             if (mismoGrupo) mercadosSeleccionados.delete(Number(mismoGrupo.id));
 
@@ -1633,7 +1760,7 @@
             creditosApostar = 5;
 
             if (seleccionadas.length === 0) {
-                lista.innerHTML = '<p style="font-size:13px; color:#64748b;">Selecciona las cuotas que quieras combinar. Aquí aparecerán tu elección y la cuota obtenida.</p>';
+                lista.innerHTML = '<p style="font-size:13px; color:var(--muted);">Selecciona las cuotas que quieras combinar. Aquí aparecerán tu elección y la cuota obtenida.</p>';
                 resumen.classList.add('hidden');
                 boton.disabled = true;
                 boton.innerText = yaApostado ? 'YA HAS APOSTADO EN ESTA JORNADA' : 'CONFIRMAR APUESTA';
@@ -1689,6 +1816,8 @@
 
             mercadosSeleccionados.clear();
             creditosApostar = 5;
+            confeti();
+            await new Promise(r => setTimeout(r, 900));
             alert('¡Apuesta registrada por 5 créditos!');
             await refrescar();
         }
@@ -1706,7 +1835,7 @@
                     <div class="bet-head">
                         <div>
                             <b>Jornada ${numero(a.jornada_id)} · Cuota ${cuotaTexto(a.cuota_total)}</b>
-                            ${fecha ? `<div style="font-size:11px;color:#64748b;margin-top:2px;">${escapeHtml(fecha)}</div>` : ''}
+                            ${fecha ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(fecha)}</div>` : ''}
                         </div>
                         <span class="status status-${escapeHtml(estado)}">${escapeHtml(estado)}</span>
                     </div>
@@ -1743,14 +1872,14 @@
 
             contenedor.innerHTML = activas.length
                 ? activas.map(a => tarjetaApuesta(a, false)).join('')
-                : '<p style="font-size:13px; color:#64748b;">No tienes apuestas pendientes.</p>';
+                : '<p style="font-size:13px; color:var(--muted);">No tienes apuestas pendientes.</p>';
 
             if (cajaHistorial) cajaHistorial.classList.remove('hidden');
             if (contador) contador.textContent = `(${finalizadas.length})`;
             if (historial) {
                 historial.innerHTML = finalizadas.length
                     ? finalizadas.map(a => tarjetaApuesta(a, true)).join('')
-                    : '<p style="font-size:13px; color:#64748b;">Todavía no tienes apuestas finalizadas.</p>';
+                    : '<p style="font-size:13px; color:var(--muted);">Todavía no tienes apuestas finalizadas.</p>';
             }
         }
 
@@ -1788,7 +1917,7 @@
                 const nombre = String(s.sujeto || '');
                 const checked = !habiaChecklist || seleccionadosPrevios.has(nombre);
                 const posicion = String(s.posicion || 'campo').toLowerCase() === 'portero' ? ' · 🧤 Portero' : '';
-                return `<label style="display:flex; align-items:center; gap:7px; padding:7px 8px; background:white; border:1px solid #e2e8f0; border-radius:8px; font-size:13px; cursor:pointer;">
+                return `<label style="display:flex; align-items:center; gap:7px; padding:7px 8px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; font-size:13px; cursor:pointer;">
                     <input type="checkbox" class="adm-jugador-jornada-check" value="${escapeHtml(nombre)}" ${checked ? 'checked' : ''} onchange="actualizarContadorJugadoresJornada()" style="width:auto; margin:0;">
                     <span>${escapeHtml(nombre)}${posicion}</span>
                 </label>`;
@@ -1863,7 +1992,7 @@
             const p = resultadoPartidoActual || {};
 
             resultados.innerHTML = `
-                <div class="result-row" style="background:#e0f2fe;">
+                <div class="result-row" style="background:var(--surface-2);">
                     <strong>Resultado general: Detrónia vs ${escapeHtml(jornadaActual.rival || 'Rival')}</strong>
                     <div class="result-labels"><span>Goles DET</span><span>Goles rival</span><span>Tarj. DET</span><span>Tarj. rival</span></div>
                     <div class="result-inputs">
@@ -1871,6 +2000,12 @@
                         <input id="partido-gr" type="number" min="0" value="${numero(p.goles_rival)}">
                         <input id="partido-te" type="number" min="0" value="${numero(p.tarjetas_equipo)}">
                         <input id="partido-tr" type="number" min="0" value="${numero(p.tarjetas_rival)}">
+                    </div>
+                    <div class="result-labels"><span>Córners DET</span><span>Córners rival</span><span></span><span></span></div>
+                    <div class="result-inputs">
+                        <input id="partido-ce" type="number" min="0" value="${numero(p.corners_equipo)}">
+                        <input id="partido-cr" type="number" min="0" value="${numero(p.corners_rival)}">
+                        <span></span><span></span>
                     </div>
                 </div>
                 ${adminJugadoresRonda.map((jugador, index) => {
@@ -1910,7 +2045,7 @@
             if (m.tipo_evento === 'resultado_exacto') {
                 return 'Resultado exacto · cualquier marcador';
             }
-            if (m.tipo_evento === 'total_goles' || m.tipo_evento === 'total_tarjetas') {
+            if (['total_goles','total_tarjetas','corners_equipo','corners_rival'].includes(m.tipo_evento)) {
                 return escapeHtml(`${m.opcion === 'mas' ? (Number(m.linea) === 3.5 ? '4 o más' : `+${m.linea}`) : m.opcion} `);
             }
             return escapeHtml(m.opcion || nombreCategoriaJugador(m.tipo_evento) || 'Opción');
@@ -1924,7 +2059,9 @@
                     ambos_marcan: 'Ambos equipos marcan',
                     ambos_tarjeta: 'Ambos equipos reciben tarjeta',
                     total_goles: 'Número de goles en el partido',
-                    total_tarjetas: 'Número de tarjetas en el partido'
+                    total_tarjetas: 'Número de tarjetas en el partido',
+                    corners_equipo: 'Córners de Detrónia',
+                    corners_rival: `Córners de ${jornadaActual?.rival || 'Rival'}`
                 };
                 return nombres[m.tipo_evento] || 'Partido';
             }
@@ -2029,6 +2166,13 @@
                 return alert('Las cuotas ya están cerradas y no se pueden modificar.');
             }
 
+            const { data: apuestas, error: errorApuestas } = await sb
+                .from('apuestas').select('id').eq('jornada_id', jornadaActual.id).limit(1);
+            if (errorApuestas) return alert('No se pudo comprobar si existen apuestas: ' + errorApuestas.message);
+            if (apuestas && apuestas.length) {
+                return alert('No puedes modificar cuotas porque ya existe al menos una apuesta en esta jornada.');
+            }
+
             const input = document.querySelector(`.admin-odd-input[data-mercado-id="${Number(id)}"]`);
             if (!input) return;
 
@@ -2036,6 +2180,15 @@
             if (!Number.isFinite(cuota) || cuota < 1.01 || cuota > 1000) {
                 return alert('La cuota debe estar entre 1,01 y 1000.');
             }
+
+            const pendientes = new Map();
+            document.querySelectorAll('.admin-odd-input').forEach(el => {
+                const mid = Number(el.dataset.mercadoId);
+                const actual = mercadosActuales.find(m => Number(m.id) === mid);
+                if (mid !== Number(id) && actual && Number(el.value).toFixed(2) !== Number(actual.cuota).toFixed(2)) {
+                    pendientes.set(mid, el.value);
+                }
+            });
 
             const { error } = await sb.rpc('actualizar_cuota_mercado', {
                 p_jornada_id: Number(jornadaActual.id),
@@ -2045,8 +2198,11 @@
 
             if (error) return alert('No se pudo guardar la cuota: ' + error.message);
 
-            // Volvemos a leer desde Supabase para que admin y usuarios vean exactamente lo mismo.
             await refrescar();
+            pendientes.forEach((valor, mid) => {
+                const el = document.querySelector(`.admin-odd-input[data-mercado-id="${mid}"]`);
+                if (el) el.value = valor;
+            });
             alert('Cuota actualizada correctamente en Supabase.');
         }
 
@@ -2213,7 +2369,9 @@
                 goles_equipo: numero(document.getElementById('partido-ge').value),
                 goles_rival: numero(document.getElementById('partido-gr').value),
                 tarjetas_equipo: numero(document.getElementById('partido-te').value),
-                tarjetas_rival: numero(document.getElementById('partido-tr').value)
+                tarjetas_rival: numero(document.getElementById('partido-tr').value),
+                corners_equipo: numero(document.getElementById('partido-ce').value),
+                corners_rival: numero(document.getElementById('partido-cr').value)
             };
 
             const resultados = adminJugadoresRonda.map((jugador, index) => ({
@@ -2288,7 +2446,7 @@
             const sujeto = document.getElementById('info-sujeto').value.trim();
             if (!sujeto) return alert('Introduce el nombre del jugador.');
 
-            const { error } = await sb.from('estadisticas').upsert({
+            const { error } = await sb.rpc('admin_guardar_estadistica', { p_datos: {
                 sujeto,
                 posicion: document.getElementById('info-posicion').value,
                 partidos: numero(document.getElementById('info-partidos').value),
@@ -2300,7 +2458,7 @@
                 paradas: numero(document.getElementById('info-paradas').value),
                 remates: numero(document.getElementById('info-remates').value),
                 remates_puerta: numero(document.getElementById('info-remates-puerta').value)
-            }, { onConflict: 'sujeto' });
+            }});
 
             if (error) return alert('Error: ' + error.message);
             alert('Estadísticas actualizadas.');
@@ -2312,7 +2470,7 @@
             if (!nombre) return alert('Selecciona un jugador.');
             if (!confirm(`¿Borrar las estadísticas de ${nombre}?`)) return;
 
-            const { error } = await sb.from('estadisticas').delete().eq('sujeto', nombre);
+            const { error } = await sb.rpc('admin_eliminar_estadistica', { p_sujeto: nombre });
             if (error) return alert('Error: ' + error.message);
             alert('Estadística eliminada.');
             await refrescar();
@@ -2324,12 +2482,13 @@
 
             const puntos = document.getElementById('adm-edit-puntos').value;
             const creditos = document.getElementById('adm-edit-creditos').value;
-            const cambios = {};
-            if (puntos !== '') cambios.puntos = numero(puntos);
-            if (creditos !== '') cambios.creditos = numero(creditos);
-            if (Object.keys(cambios).length === 0) return alert('Introduce algún cambio.');
+            if (puntos === '' && creditos === '') return alert('Introduce algún cambio.');
 
-            const { error } = await sb.from('jugadores').update(cambios).eq('nombre', nombre);
+            const { error } = await sb.rpc('admin_modificar_jugador', {
+                p_nombre: nombre,
+                p_puntos: puntos === '' ? null : numero(puntos),
+                p_creditos: creditos === '' ? null : numero(creditos)
+            });
             if (error) return alert('Error: ' + error.message);
             alert('Jugador actualizado.');
             await refrescar();
@@ -2340,7 +2499,7 @@
             if (!nombre) return alert('Selecciona un jugador.');
             if (!confirm(`¿Eliminar permanentemente a @${nombre}?`)) return;
 
-            const { error } = await sb.from('jugadores').delete().eq('nombre', nombre);
+            const { error } = await sb.rpc('admin_eliminar_jugador', { p_nombre: nombre });
             if (error) return alert('Error: ' + error.message);
             alert('Jugador eliminado.');
             await refrescar();
@@ -2383,7 +2542,7 @@
                 pts: numero(document.getElementById('clasif-pts').value)
             };
 
-            const { error } = await sb.from('clasificacion_fase_de_grupos').upsert(datos, { onConflict: 'equipo' });
+            const { error } = await sb.rpc('admin_guardar_clasificacion', { p_datos: datos });
             if (error) return alert('Error: ' + error.message);
             alert('Clasificación actualizada.');
             await refrescar();
@@ -2394,11 +2553,74 @@
             if (!equipo) return alert('Selecciona un equipo.');
             if (!confirm(`¿Borrar a ${equipo} de la clasificación?`)) return;
 
-            const { error } = await sb.from('clasificacion_fase_de_grupos').delete().eq('equipo', equipo);
+            const { error } = await sb.rpc('admin_eliminar_clasificacion', { p_equipo: equipo });
             if (error) return alert('Error: ' + error.message);
             alert('Equipo eliminado.');
             await refrescar();
         }
+    </script>
+
+    <script>
+    /* Efectos visuales. No cambian la lógica del juego. */
+    (() => {
+        const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const $ = id => document.getElementById(id);
+        const pop = el => { if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+
+        const barra = document.createElement('button');
+        barra.id = 'barra-boleto';
+        barra.onclick = () => $('boleto-ui').scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'center' });
+        document.body.appendChild(barra);
+
+        let boletoALaVista = false;
+        function pintarBarra() {
+            const sel = mercadosElegidos();
+            const visible = sel.length > 0 && !boletoALaVista && !apuestasCerradas() && !yaTieneApuestaEnJornada();
+            barra.classList.toggle('visible', visible);
+            if (visible) barra.innerHTML = `<span>🎟️ ${sel.length} en tu boleto</span><b>${cuotaTexto(calcularCuotaBoleto(sel))}</b>`;
+        }
+        new IntersectionObserver(([e]) => { boletoALaVista = e.isIntersecting; pintarBarra(); }).observe($('boleto-ui'));
+
+        const renderOriginal = renderBoleto;
+        renderBoleto = function () { renderOriginal(); pintarBarra(); };
+
+        const toggleOriginal = toggleMercado;
+        toggleMercado = function (id) {
+            toggleOriginal(id);
+            if (mercadosSeleccionados.has(Number(id))) {
+                pop(document.querySelector(`[onclick="toggleMercado(${Number(id)})"]`));
+                pop(barra.querySelector('b'));
+                navigator.vibrate?.(15);
+            }
+        };
+
+        new MutationObserver(() => pop($('num-creditos'))).observe($('num-creditos'), { childList: true });
+        new MutationObserver(() => $('countdown-info').classList.toggle('urgente',
+            !apuestasCerradas() && new Date(jornadaActual.cierre_apuestas) - Date.now() < 300000))
+            .observe($('countdown-info'), { childList: true });
+
+        // Entrada escalonada solo al abrir la pantalla, no en cada refresco.
+        $('game-ui').classList.add('entrada');
+        const quitar = new MutationObserver(() => {
+            if ($('game-ui').classList.contains('hidden')) return;
+            quitar.disconnect();
+            setTimeout(() => $('game-ui').classList.remove('entrada'), 1200);
+        });
+        quitar.observe($('game-ui'), { attributes: true, attributeFilter: ['class'] });
+
+        window.confeti = function () {
+            if (sinMovimiento) return;
+            const colores = ['#8a1538', '#c92a52', '#ffcf4a', '#ff9f2e', '#ffffff'];
+            for (let i = 0; i < 90; i++) {
+                const p = document.createElement('i');
+                p.style.cssText = `position:fixed;z-index:99;pointer-events:none;top:-12px;left:${Math.random() * 100}vw;width:8px;height:14px;border-radius:2px;background:${colores[i % 5]}`;
+                document.body.appendChild(p);
+                p.animate([{ transform: 'translate(0,0) rotate(0)' },
+                    { transform: `translate(${Math.random() * 160 - 80}px,105vh) rotate(${Math.random() * 900}deg)` }],
+                    { duration: 1400 + Math.random() * 1200, easing: 'cubic-bezier(.3,.6,.6,1)' }).onfinish = () => p.remove();
+            }
+        };
+    })();
     </script>
 </body>
 </html>
