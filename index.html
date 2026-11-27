@@ -597,6 +597,36 @@
     @keyframes brillo{to{background-position:-200% 0}}
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
     </style>
+
+    <style id="gamificacion-v17">
+    .gamification-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+    .gamification-card{background:linear-gradient(135deg,#3b101b,#57142a);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left}
+    .gamification-card .g-label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+    .gamification-card .g-value{font-size:22px;font-weight:950;color:var(--gold);margin-top:3px}
+    .mission-card{background:linear-gradient(135deg,#4b2b08,#6f3d08);border:1px solid #9b651d;border-radius:18px;padding:14px;margin:10px 0;text-align:left}
+    .mission-card h3{margin:0 0 5px;color:var(--gold)}
+    .mission-reward{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:999px;background:var(--gold);color:#281400;font-weight:900;font-size:12px}
+    .hot-card{background:linear-gradient(135deg,#42101d,#71152f);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;text-align:left}
+    .hot-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:800}
+    .hot-item:last-child{border-bottom:0}
+    .hot-fire{white-space:nowrap}
+    .hof-grid{display:grid;grid-template-columns:1fr;gap:8px}
+    .hof-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2d0b15;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left}
+    .hof-icon{font-size:25px;min-width:34px;text-align:center}
+    .hof-info{flex:1}.hof-title{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase}.hof-user{font-weight:900;margin-top:2px}
+    .hof-value{color:var(--gold);font-weight:900;white-space:nowrap}
+    @media(max-width:380px){.gamification-grid{grid-template-columns:1fr}}
+    .mvp-match-card{background:linear-gradient(135deg,#25133d,#5b1f69);border:1px solid #77488c;border-radius:20px;padding:14px;margin:10px 0;text-align:left}
+    .mvp-match-card h3{margin:0 0 6px;color:#ffd86b}
+    .mvp-choice{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+    .mvp-choice select{margin:5px 0}.mvp-choice button{width:auto;margin:5px 0;white-space:nowrap}
+    .mvp-badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#ffd86b;color:#291238;font-size:11px;font-weight:900;margin-top:7px}
+    .mvp-admin-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+    .mvp-admin-person{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:#241019;font-size:12px}
+    .mvp-admin-person input{width:auto;margin:0;padding:0}
+    .ultima-jornada-card{background:linear-gradient(135deg,#173327,#214a38);border:1px solid #376b52;border-radius:20px;padding:14px;margin:10px 0;text-align:left}
+    .ultima-jornada-card h3{margin:0 0 8px;color:#c8ffd9}.ultima-jornada-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff18;font-size:13px}.ultima-jornada-line:last-child{border-bottom:0}.ultima-jornada-total{font-size:18px;font-weight:900;color:var(--gold)}
+    </style>
 </head>
 <body>
     <div id="auth-ui" class="card">
@@ -646,7 +676,7 @@
             <input type="datetime-local" id="adm-cierre-apuestas">
             <details id="adm-jugadores-checklist" style="margin:10px 0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2);">
                 <summary style="cursor:pointer; font-weight:bold; font-size:13px;">👥 JUGADORES QUE JUEGAN ESTA JORNADA</summary>
-                <p style="font-size:12px; color:var(--muted); margin:7px 0;">Marca únicamente a los jugadores que van a disputar el partido. Solo se generarán cuotas para ellos.</p>
+                <p style="font-size:12px; color:var(--muted); margin:7px 0;">Marca quién juega y elige su posición para esta jornada. La posición habitual se usa por defecto; cambiarla aquí no modifica su perfil.</p>
                 <div class="row" style="margin-bottom:8px;">
                     <button type="button" onclick="seleccionarTodosJugadoresJornada(true)" style="background:#16a34a;">SELECCIONAR TODOS</button>
                     <button type="button" onclick="seleccionarTodosJugadoresJornada(false)" style="background:#64748b;">NINGUNO</button>
@@ -724,6 +754,17 @@
             <button onclick="eliminarJugador()" class="btn-del">ELIMINAR JUGADOR</button>
         </div>
 
+        <div class="admin-section">
+            <h4>7. ⭐ MVP del partido</h4>
+            <p style="font-size:12px;margin-top:0;color:var(--muted);">Después del partido, marca qué usuarios estuvieron presentes. Solo ellos podrán votar al MVP real.</p>
+            <div id="admin-mvp-panel"></div>
+            <div class="row">
+                <button type="button" onclick="guardarAsistentesMvp()" class="btn-success">💾 GUARDAR ASISTENTES</button>
+                <button type="button" onclick="abrirVotacionMvp()" style="background:#7c3aed;">🗳️ ABRIR VOTACIÓN</button>
+            </div>
+            <button type="button" onclick="cerrarVotacionMvp()" class="btn-warning">🏁 FINALIZAR VOTACIÓN MVP</button>
+        </div>
+
         <button onclick="cerrarAdmin()" style="background:black;">CERRAR PANEL</button>
     </div>
 
@@ -743,6 +784,22 @@
         <div id="countdown-info" class="hidden" style="text-align:center; margin:8px 0; font-size:14px; font-weight:bold; color:var(--primary);"></div>
 
         <div id="partido-actual-ui"></div>
+
+        <div id="gamificacion-resumen" class="gamification-grid">
+            <div class="gamification-card">
+                <div class="g-label">🔥 Tu racha</div>
+                <div id="racha-actual" class="g-value">0</div>
+            </div>
+            <div class="gamification-card">
+                <div class="g-label">🏅 Último MVP</div>
+                <div id="mvp-ultimo" class="g-value" style="font-size:16px;">—</div>
+            </div>
+        </div>
+
+        <div id="mision-jornada-ui" class="mission-card hidden"></div>
+        <div id="selecciones-calientes-ui" class="hot-card hidden"></div>
+        <div id="mvp-partido-ui" class="mvp-match-card hidden"></div>
+        <div id="ultima-jornada-ui" class="ultima-jornada-card hidden"></div>
 
         <div class="inner-card">
             <details id="resultados-partidos-box">
@@ -817,6 +874,11 @@
             </div>
         </div>
 
+        <div class="inner-card" style="margin-top:14px;">
+            <h3 style="margin-top:0;">🌟 HALL OF FAME</h3>
+            <div id="hall-of-fame" class="hof-grid"></div>
+        </div>
+
         <div style="margin-top:20px;">
             <h3>🏆 RANKING GLOBAL</h3>
             <div id="ranking-list"></div>
@@ -845,6 +907,18 @@
         let pronosticoExactoActual = null;
         // Conserva el marcador que el usuario está escribiendo aunque la app se refresque.
         let marcadorExactoBorrador = null;
+        let misionActual = null;
+        let seleccionesCalientesActuales = [];
+        let resumenGamificacionActual = { racha_actual: 0, mvps: 0, misiones_completadas: 0 };
+        let mvpUltimoActual = null;
+        let hallOfFameActual = [];
+        let mvpEstadoUsuarioActual = null;
+        let mvpAdminActual = null;
+        let jugadoresRankingActuales = [];
+        let posicionesJornadaActual = new Map();
+        let mvpPrediccionBorrador = null;
+        let mvpVotoBorrador = null;
+        let ultimaJornadaResumen = null;
 
         function escapeHtml(valor) {
             return String(valor ?? '')
@@ -955,10 +1029,30 @@
             const st = stRes.data || [];
             estadisticasActuales = st;
             const rk = rkRes.data || [];
+            jugadoresRankingActuales = rk;
             const clasif = clasifRes.data || [];
             const estadoJuego = estadoRes.data;
             jornadaActual = jornadaRes.data || null;
             partidosHistoricos = historicoPartidosRes.data || [];
+
+            const extras = [
+                sb.rpc('mvp_ultima_jornada'),
+                sb.rpc('hall_of_fame')
+            ];
+            if (miNombre) {
+                extras.push(sb.rpc('resumen_gamificacion', { p_usuario: miNombre }));
+                extras.push(sb.rpc('resumen_ultima_jornada_usuario', { p_usuario: miNombre }));
+            }
+            const extrasRes = await Promise.all(extras);
+            mvpUltimoActual = (extrasRes[0].data || [])[0] || null;
+            hallOfFameActual = extrasRes[1].data || [];
+            if (miNombre) {
+                resumenGamificacionActual = (extrasRes[2].data || [])[0] || { racha_actual:0, mvps:0, misiones_completadas:0 };
+                ultimaJornadaResumen = extrasRes[3]?.data || null;
+            } else {
+                resumenGamificacionActual = { racha_actual:0, mvps:0, misiones_completadas:0 };
+                ultimaJornadaResumen = null;
+            }
 
             let yo = null;
             if (miNombre) {
@@ -975,13 +1069,37 @@
                         .order('categoria').order('jugador').order('tipo_evento'),
                     sb.from('resultados_jornada').select('*').eq('jornada_id', jornadaActual.id),
                     sb.from('resultado_partido_jornada').select('*')
-                        .eq('jornada_id', jornadaActual.id).maybeSingle()
+                        .eq('jornada_id', jornadaActual.id).maybeSingle(),
+                    sb.from('jornada_jugadores').select('jugador,posicion_jornada').eq('jornada_id', jornadaActual.id)
                 ];
 
                 const consultasRes = await Promise.all(consultas);
                 mercadosActuales = consultasRes[0].data || [];
                 resultadosActuales = consultasRes[1].data || [];
                 resultadoPartidoActual = consultasRes[2].data || null;
+                posicionesJornadaActual = new Map(
+                    (consultasRes[3].data || []).map(x => [String(x.jugador || ''), String(x.posicion_jornada || 'campo')])
+                );
+
+                const [misionRes, calientesRes] = await Promise.all([
+                    sb.from('misiones_jornada').select('*').eq('jornada_id', jornadaActual.id).maybeSingle(),
+                    sb.rpc('selecciones_calientes', { p_jornada_id: jornadaActual.id })
+                ]);
+                misionActual = misionRes.data || null;
+                seleccionesCalientesActuales = calientesRes.data || [];
+
+                if (miNombre) {
+                    const estadoMvpRes = await sb.rpc('estado_mvp_usuario', { p_usuario: miNombre, p_jornada_id: jornadaActual.id });
+                    mvpEstadoUsuarioActual = (estadoMvpRes.data || [])[0] || null;
+                } else {
+                    mvpEstadoUsuarioActual = null;
+                }
+                if (esAdmin) {
+                    const panelMvpRes = await sb.rpc('admin_panel_mvp', { p_jornada_id: jornadaActual.id });
+                    mvpAdminActual = panelMvpRes.data || null;
+                } else {
+                    mvpAdminActual = null;
+                }
 
                 if (miNombre) {
                     const pronosticoRes = await sb.from('pronosticos_resultado_exacto')
@@ -999,6 +1117,11 @@
                 resultadosActuales = [];
                 resultadoPartidoActual = null;
                 pronosticoExactoActual = null;
+                posicionesJornadaActual = new Map();
+                misionActual = null;
+                seleccionesCalientesActuales = [];
+                mvpEstadoUsuarioActual = null;
+                mvpAdminActual = null;
                 mercadosSeleccionados.clear();
             }
 
@@ -1035,6 +1158,8 @@
             renderRanking(rk);
             renderJornada();
             renderPartidoActual();
+            renderGamificacion();
+            renderMvpPartido();
             renderResultadosPartidos();
             renderPronosticoExacto();
             renderMercados();
@@ -1048,6 +1173,7 @@
                 renderSelectoresAdmin(st, rk, clasif);
                 renderAdminJornada();
                 renderAdminCuotas();
+                renderAdminMvp();
             }
         }
 
@@ -1184,6 +1310,193 @@
                 </div>`;
         }
 
+        function renderGamificacion() {
+            const racha = document.getElementById('racha-actual');
+            const mvp = document.getElementById('mvp-ultimo');
+            const mision = document.getElementById('mision-jornada-ui');
+            const hot = document.getElementById('selecciones-calientes-ui');
+            const hof = document.getElementById('hall-of-fame');
+
+            if (racha) {
+                const n = numero(resumenGamificacionActual?.racha_actual, 0);
+                racha.textContent = n > 0 ? `${n} 🔥` : '0';
+            }
+            if (mvp) {
+                mvp.textContent = mvpUltimoActual
+                    ? `@${mvpUltimoActual.usuario} · ${numero(mvpUltimoActual.puntos_jornada)} pts`
+                    : '—';
+            }
+
+            if (mision) {
+                if (jornadaActual && misionActual) {
+                    mision.classList.remove('hidden');
+                    mision.innerHTML = `
+                        <h3>🎯 MISIÓN DE LA JORNADA</h3>
+                        <b>${escapeHtml(misionActual.titulo)}</b>
+                        <div style="font-size:13px;color:#ffe6bd;margin-top:5px;">${escapeHtml(misionActual.descripcion)}</div>
+                        <span class="mission-reward">+${numero(misionActual.recompensa_puntos,10)} PUNTOS</span>`;
+                } else {
+                    mision.classList.add('hidden');
+                    mision.innerHTML = '';
+                }
+            }
+
+            if (hot) {
+                if (jornadaActual && seleccionesCalientesActuales.length) {
+                    hot.classList.remove('hidden');
+                    hot.innerHTML = `<h3 style="margin:0 0 7px;">🔥 SELECCIONES MÁS APOSTADAS</h3>
+                        <div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Sin porcentajes: solo lo que más está entrando en los boletos.</div>
+                        ${seleccionesCalientesActuales.map(x => `<div class="hot-item"><span>${escapeHtml(x.descripcion)}</span><span class="hot-fire">${escapeHtml(x.fuego)}</span></div>`).join('')}`;
+                } else {
+                    hot.classList.add('hidden');
+                    hot.innerHTML = '';
+                }
+            }
+
+            const ultima = document.getElementById('ultima-jornada-ui');
+            if (ultima) {
+                const u = ultimaJornadaResumen || {};
+                if (u.jornada_id) {
+                    ultima.classList.remove('hidden');
+                    const mvpTexto = u.mvp_ganadores
+                        ? `${escapeHtml(u.mvp_ganadores)}${u.mvp_partido_acertado ? ` · ✅ +${numero(u.puntos_mvp_partido)} pts` : u.mvp_prediccion ? ' · ❌' : ''}`
+                        : 'Sin MVP determinado';
+                    ultima.innerHTML = `
+                        <h3>📌 TU ÚLTIMA JORNADA · ${escapeHtml(u.jornada_nombre || `Jornada ${u.jornada_id}`)}</h3>
+                        <div class="ultima-jornada-line"><span>Apuesta</span><b>${u.apuesta_ganada ? `✅ +${numero(u.puntos_apuesta)} pts` : '❌ 0 pts'}</b></div>
+                        <div class="ultima-jornada-line"><span>Resultado exacto</span><b>${u.exacto_acertado ? `✅ +${numero(u.puntos_exacto)} pts` : '❌ 0 pts'}</b></div>
+                        <div class="ultima-jornada-line"><span>Misión · ${escapeHtml(u.mision_titulo || '—')}</span><b>${u.mision_completada ? `✅ +${numero(u.puntos_mision)} pts` : '❌ 0 pts'}</b></div>
+                        <div class="ultima-jornada-line"><span>MVP del partido${u.mvp_prediccion ? ` · predijiste ${escapeHtml(u.mvp_prediccion)}` : ''}</span><b>${mvpTexto}</b></div>
+                        <div class="ultima-jornada-line"><span>MVP Betronia</span><b>${u.es_mvp_betronia ? '🏅 Sí' : '—'}</b></div>
+                        <div class="ultima-jornada-line"><span>Total de la jornada</span><span class="ultima-jornada-total">+${numero(u.puntos_jornada)} pts</span></div>`;
+                } else {
+                    ultima.classList.add('hidden');
+                    ultima.innerHTML = '';
+                }
+            }
+
+            if (hof) {
+                hof.innerHTML = hallOfFameActual.length
+                    ? hallOfFameActual.map(x => `<div class="hof-card">
+                        <div class="hof-icon">${escapeHtml(x.icono)}</div>
+                        <div class="hof-info"><div class="hof-title">${escapeHtml(x.categoria)}</div><div class="hof-user">@${escapeHtml(x.usuario)}</div></div>
+                        <div class="hof-value">${escapeHtml(x.valor)}</div>
+                    </div>`).join('')
+                    : '<div class="notice notice-info">El Hall of Fame se estrenará cuando se liquiden las primeras jornadas.</div>';
+            }
+        }
+
+        function jugadoresMvpJornada() {
+            return [...new Set(mercadosActuales
+                .filter(m => m.categoria === 'jugador' && m.jugador)
+                .map(m => String(m.jugador)))]
+                .sort((a,b) => a.localeCompare(b, 'es'));
+        }
+
+        function renderMvpPartido() {
+            const cont = document.getElementById('mvp-partido-ui');
+            if (!cont) return;
+            if (!miNombre || !jornadaActual) {
+                cont.classList.add('hidden'); cont.innerHTML=''; return;
+            }
+            const jugadores = jugadoresMvpJornada();
+            if (!jugadores.length) { cont.classList.add('hidden'); cont.innerHTML=''; return; }
+            const e = mvpEstadoUsuarioActual || {};
+            cont.classList.remove('hidden');
+
+            if (e.finalizado) {
+                const acierto = e.prediccion && String(e.ganadores || '').split(',').map(x=>x.trim()).includes(e.prediccion);
+                cont.innerHTML = `<h3>🏆 MVP DEL PARTIDO</h3>
+                    <div><b>${escapeHtml(e.ganadores || 'Sin resultado')}</b></div>
+                    ${e.prediccion ? `<div style="margin-top:7px;font-size:13px;">Tu predicción: <b>${escapeHtml(e.prediccion)}</b> ${acierto ? `✅ +${numero(e.recompensa_puntos,15)} pts` : '❌'}</div>` : ''}`;
+                return;
+            }
+
+            if (!apuestasCerradas()) {
+                const seleccionPrediccion = mvpPrediccionBorrador ?? e.prediccion ?? jugadores[0];
+                cont.innerHTML = `<h3>⭐ ¿QUIÉN SERÁ EL MVP?</h3>
+                    <div style="font-size:12px;color:#ead7f2;margin-bottom:7px;">Predice el MVP antes del cierre. Si aciertas, <b>+${numero(e.recompensa_puntos,15)} puntos</b>.</div>
+                    <div class="mvp-choice"><select id="mvp-prediccion-select" onchange="mvpPrediccionBorrador=this.value">${jugadores.map(j=>`<option value="${escapeHtml(j)}" ${seleccionPrediccion===j?'selected':''}>${escapeHtml(j)}</option>`).join('')}</select>
+                    <button onclick="guardarPrediccionMvp()">${e.prediccion ? 'CAMBIAR' : 'ELEGIR'}</button></div>
+                    ${e.prediccion ? `<span class="mvp-badge">Tu elección guardada: ${escapeHtml(e.prediccion)}</span>` : ''}`;
+                return;
+            }
+
+            if (e.votacion_abierta) {
+                if (!e.habilitado_votar) {
+                    cont.innerHTML = `<h3>🗳️ VOTACIÓN MVP ABIERTA</h3><div style="font-size:13px;">El administrador no te ha marcado como asistente a este partido.</div>`;
+                } else if (e.voto) {
+                    cont.innerHTML = `<h3>🗳️ VOTO REGISTRADO</h3><div>Has votado a <b>${escapeHtml(e.voto)}</b>.</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">Cada asistente puede votar una sola vez.</div>`;
+                } else {
+                    const seleccionVoto = mvpVotoBorrador ?? jugadores[0];
+                    cont.innerHTML = `<h3>🗳️ VOTA AL MVP DEL PARTIDO</h3><div style="font-size:12px;color:#ead7f2;margin-bottom:7px;">Solo pueden votar quienes estuvieron presentes.</div>
+                        <div class="mvp-choice"><select id="mvp-voto-select" onchange="mvpVotoBorrador=this.value">${jugadores.map(j=>`<option value="${escapeHtml(j)}" ${seleccionVoto===j?'selected':''}>${escapeHtml(j)}</option>`).join('')}</select>
+                        <button onclick="votarMvpPartido()">VOTAR</button></div>`;
+                }
+                return;
+            }
+
+            cont.innerHTML = `<h3>⭐ MVP DEL PARTIDO</h3><div style="font-size:13px;">Tu predicción: <b>${escapeHtml(e.prediccion || 'No participaste')}</b></div><div style="font-size:12px;color:var(--muted);margin-top:5px;">La votación se abrirá después del partido cuando el administrador confirme los asistentes.</div>`;
+        }
+
+        async function guardarPrediccionMvp() {
+            if (!jornadaActual || !miNombre) return;
+            const jugador = document.getElementById('mvp-prediccion-select')?.value;
+            if (!jugador) return;
+            const { error } = await sb.rpc('guardar_prediccion_mvp', { p_usuario: miNombre, p_jornada_id: jornadaActual.id, p_jugador: jugador });
+            if (error) return alert('No se pudo guardar la predicción: ' + error.message);
+            mvpPrediccionBorrador = null;
+            alert(`Predicción MVP guardada: ${jugador}.`); await refrescar();
+        }
+
+        async function votarMvpPartido() {
+            if (!jornadaActual || !miNombre) return;
+            const jugador = document.getElementById('mvp-voto-select')?.value;
+            if (!jugador) return;
+            if (!confirm(`¿Votar a ${jugador} como MVP? El voto no se puede cambiar.`)) return;
+            const { error } = await sb.rpc('votar_mvp', { p_usuario: miNombre, p_jornada_id: jornadaActual.id, p_jugador: jugador });
+            if (error) return alert('No se pudo registrar el voto: ' + error.message);
+            mvpVotoBorrador = null;
+            alert('Voto MVP registrado.'); await refrescar();
+        }
+
+        function renderAdminMvp() {
+            const cont = document.getElementById('admin-mvp-panel');
+            if (!cont) return;
+            if (!jornadaActual) { cont.innerHTML='<div class="notice notice-info">No hay jornada activa.</div>'; return; }
+            const panel = mvpAdminActual || {};
+            const config = panel.config || {};
+            const lista = Array.isArray(panel.votantes) ? panel.votantes : [];
+            const resultados = Array.isArray(panel.resultados) ? panel.resultados : [];
+            cont.innerHTML = `<div style="font-size:12px;margin-bottom:7px;">Estado: <b>${config.finalizado ? 'FINALIZADA' : config.votacion_abierta ? 'VOTACIÓN ABIERTA' : 'PENDIENTE'}</b></div>
+                <div class="mvp-admin-list">${lista.map(x=>`<label class="mvp-admin-person"><input type="checkbox" class="adm-mvp-asistente" value="${escapeHtml(x.usuario)}" ${x.habilitado?'checked':''} ${config.finalizado?'disabled':''}>@${escapeHtml(x.usuario)} ${x.votado?'✅':''}</label>`).join('')}</div>
+                ${resultados.length ? `<div style="margin-top:8px;font-size:12px;"><b>Resultado:</b> ${resultados.map(r=>`${r.es_mvp?'🏆 ':''}${escapeHtml(r.jugador)} (${numero(r.votos)})`).join(' · ')}</div>` : ''}`;
+        }
+
+        async function guardarAsistentesMvp() {
+            if (!jornadaActual) return;
+            const usuarios=[...document.querySelectorAll('.adm-mvp-asistente:checked')].map(x=>x.value);
+            const { error }=await sb.rpc('admin_configurar_votantes_mvp',{p_jornada_id:jornadaActual.id,p_usuarios:usuarios});
+            if(error) return alert('No se pudieron guardar los asistentes: '+error.message);
+            alert('Asistentes habilitados para votar.'); await refrescar();
+        }
+
+        async function abrirVotacionMvp() {
+            if (!jornadaActual) return;
+            const { error }=await sb.rpc('admin_abrir_votacion_mvp',{p_jornada_id:jornadaActual.id});
+            if(error) return alert('No se pudo abrir la votación: '+error.message);
+            alert('Votación MVP abierta.'); await refrescar();
+        }
+
+        async function cerrarVotacionMvp() {
+            if (!jornadaActual) return;
+            if(!confirm('¿Finalizar la votación MVP? Si no hay votos, la jornada quedará sin MVP del partido y no se repartirán puntos de esta predicción.')) return;
+            const { data,error }=await sb.rpc('admin_cerrar_votacion_mvp',{p_jornada_id:jornadaActual.id});
+            if(error) return alert('No se pudo cerrar la votación: '+error.message);
+            const r=Array.isArray(data)?data[0]:data;
+            alert(`MVP: ${r?.ganadores || '—'}\nPredictores premiados: ${numero(r?.predictores_premiados)}`); await refrescar();
+        }
+
         function renderResultadosPartidos() {
             const contenedor = document.getElementById('resultados-partidos');
             const contador = document.getElementById('resultados-partidos-contador');
@@ -1230,8 +1543,10 @@
             const ge = numero(marcadorExactoBorrador.equipo);
             const gr = numero(marcadorExactoBorrador.rival);
             const rival = escapeHtml(jornadaActual.rival || 'Rival');
+            const guardadoGe = pronosticoExactoActual ? numero(pronosticoExactoActual.goles_equipo) : null;
+            const guardadoGr = pronosticoExactoActual ? numero(pronosticoExactoActual.goles_rival) : null;
             const estado = pronosticoExactoActual
-                ? `<div style="font-size:12px;margin-top:8px;color:#ffc98a;"><b>Tu pronóstico guardado:</b> Detrónia ${ge}-${gr} ${rival}${pronosticoExactoActual.acertado === true ? ' · ✅ +50 puntos' : pronosticoExactoActual.acertado === false ? ' · ❌ 0 puntos' : ''}</div>`
+                ? `<div style="font-size:12px;margin-top:8px;color:#ffc98a;"><b>Tu pronóstico guardado:</b> Detrónia ${guardadoGe}-${guardadoGr} ${rival}${pronosticoExactoActual.acertado === true ? ' · ✅ +50 puntos' : pronosticoExactoActual.acertado === false ? ' · ❌ 0 puntos' : ''}</div>`
                 : '<div style="font-size:12px;margin-top:8px;color:#ffc98a;">Aún no has enviado un pronóstico.</div>';
 
             cont.innerHTML = `
@@ -1315,7 +1630,9 @@
             );
             // +0.5 goles y "Anotará: Sí" representan el mismo hecho: el jugador marca al menos una vez.
             const jugadorMarcaSi = mercado.jugador && lista.some(m =>
-                m.jugador === mercado.jugador && (
+                m.jugador === mercado.jugador &&
+                Number(m.id) !== Number(mercado.id) &&
+                (
                     (m.tipo_evento === 'jugador_marca' && m.opcion === 'si') ||
                     (m.tipo_evento === 'goles_jugador' && m.opcion === 'mas' && Number(m.linea) === 0.5)
                 )
@@ -1400,7 +1717,6 @@
                 goles_jugador: 'Número de goles',
                 paradas_portero: 'Número de paradas',
                 jugador_tarjeta: 'Recibe tarjeta',
-                remates_jugador: 'Número de remates',
                 remates_puerta_jugador: 'Número de remates a puerta'
             };
             return nombres[tipo] || tipo;
@@ -1415,7 +1731,11 @@
         }
 
         function esPorteroJugador(nombre) {
-            const dato = estadisticasActuales.find(s => String(s.sujeto || '') === String(nombre || ''));
+            const clave = String(nombre || '');
+            if (posicionesJornadaActual.has(clave)) {
+                return String(posicionesJornadaActual.get(clave)).toLowerCase() === 'portero';
+            }
+            const dato = estadisticasActuales.find(s => String(s.sujeto || '') === clave);
             return String(dato?.posicion || '').toLowerCase() === 'portero';
         }
 
@@ -1430,11 +1750,9 @@
             // Se elimina por completo el mercado de remates simples.
             if (tipo === 'remates_jugador' || tipo === 'faltas_jugador') return false;
 
-            // Un portero solo puede tener mercado de paradas.
-            if (portero) return tipo === 'paradas_portero';
-
-            // Los mercados de paradas son exclusivos de porteros.
-            if (tipo === 'paradas_portero') return false;
+            // Las paradas son exclusivas de quien juegue como portero esta jornada.
+            // El portero mantiene además sus mercados normales de jugador.
+            if (tipo === 'paradas_portero') return portero;
 
             // Los mercados numéricos solo ofrecen líneas de MÁS.
             if (['goles_jugador', 'remates_puerta_jugador'].includes(tipo)) {
@@ -1893,6 +2211,16 @@
             return [...document.querySelectorAll('.adm-jugador-jornada-check:checked')].map(c => c.value);
         }
 
+        function posicionesSeleccionadasJornada() {
+            const posiciones = {};
+            document.querySelectorAll('.adm-jugador-jornada-check:checked').forEach(check => {
+                const fila = check.closest('.adm-jugador-jornada-fila');
+                const select = fila?.querySelector('.adm-jugador-jornada-posicion');
+                posiciones[check.value] = select?.value === 'portero' ? 'portero' : 'campo';
+            });
+            return posiciones;
+        }
+
         function actualizarContadorJugadoresJornada() {
             const total = document.querySelectorAll('.adm-jugador-jornada-check').length;
             const marcados = jugadoresSeleccionadosJornada().length;
@@ -1912,15 +2240,29 @@
             const existentes = [...document.querySelectorAll('.adm-jugador-jornada-check')];
             const habiaChecklist = existentes.length > 0;
             const seleccionadosPrevios = new Set(existentes.filter(c => c.checked).map(c => c.value));
+            const posicionesPrevias = {};
+            document.querySelectorAll('.adm-jugador-jornada-fila').forEach(fila => {
+                const check = fila.querySelector('.adm-jugador-jornada-check');
+                const select = fila.querySelector('.adm-jugador-jornada-posicion');
+                if (check && select) posicionesPrevias[check.value] = select.value;
+            });
 
             contenedor.innerHTML = st.map(s => {
                 const nombre = String(s.sujeto || '');
                 const checked = !habiaChecklist || seleccionadosPrevios.has(nombre);
-                const posicion = String(s.posicion || 'campo').toLowerCase() === 'portero' ? ' · 🧤 Portero' : '';
-                return `<label style="display:flex; align-items:center; gap:7px; padding:7px 8px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; font-size:13px; cursor:pointer;">
+                const habitual = String(s.posicion || 'campo').toLowerCase() === 'portero' ? 'portero' : 'campo';
+                const seleccionada = posicionesPrevias[nombre] || habitual;
+                return `<div class="adm-jugador-jornada-fila" style="display:grid; grid-template-columns:auto minmax(0,1fr) 105px; align-items:center; gap:7px; padding:7px 8px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px;">
                     <input type="checkbox" class="adm-jugador-jornada-check" value="${escapeHtml(nombre)}" ${checked ? 'checked' : ''} onchange="actualizarContadorJugadoresJornada()" style="width:auto; margin:0;">
-                    <span>${escapeHtml(nombre)}${posicion}</span>
-                </label>`;
+                    <div style="min-width:0;">
+                        <b style="font-size:13px;">${escapeHtml(nombre)}</b>
+                        <div style="font-size:10px; color:var(--muted);">Habitual: ${habitual === 'portero' ? '🧤 Portero' : '⚽ Campo'}</div>
+                    </div>
+                    <select class="adm-jugador-jornada-posicion" style="margin:0; padding:7px; font-size:12px;">
+                        <option value="campo" ${seleccionada === 'campo' ? 'selected' : ''}>⚽ Campo</option>
+                        <option value="portero" ${seleccionada === 'portero' ? 'selected' : ''}>🧤 Portero</option>
+                    </select>
+                </div>`;
             }).join('');
 
             actualizarContadorJugadoresJornada();
@@ -2290,14 +2632,17 @@
 
             const jugadores = jugadoresSeleccionadosJornada();
             if (jugadores.length === 0) return alert('Selecciona al menos un jugador que vaya a disputar la jornada.');
+            const posiciones = posicionesSeleccionadasJornada();
+            const porteros = jugadores.filter(j => posiciones[j] === 'portero');
 
-            if (!confirm(`Se generarán los mercados del partido y únicamente los de ${jugadores.length} jugador(es) seleccionado(s).`)) return;
+            if (!confirm(`Se generarán los mercados para ${jugadores.length} jugador(es). Portero(s) esta jornada: ${porteros.length ? porteros.join(', ') : 'ninguno'}.`)) return;
 
-            const { error } = await sb.rpc('crear_jornada_con_mercados', {
+            const { error } = await sb.rpc('crear_jornada_con_posiciones', {
                 p_nombre: nombre,
                 p_cierre: cierre.toISOString(),
                 p_rival: rival,
-                p_jugadores: jugadores
+                p_jugadores: jugadores,
+                p_posiciones: posiciones
             });
 
             if (error) return alert('Error al crear la jornada: ' + error.message);
@@ -2400,6 +2745,8 @@
         async function liquidarJornada() {
             if (!jornadaActual) return;
             if (!apuestasCerradas()) return alert('Todavía no ha llegado el cierre de apuestas.');
+            const cfgMvp = mvpAdminActual?.config || {};
+            if (!cfgMvp.finalizado) return alert('Antes de liquidar, termina la votación del MVP del partido para incluir correctamente sus +15 puntos en la jornada.');
             if (!confirm('¿Liquidar todos los boletos, repartir los puntos y sumar estos resultados al histórico? Esta acción no se puede repetir.')) return;
 
             const { data, error } = await sb.rpc('liquidar_jornada', {
