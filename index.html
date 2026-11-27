@@ -916,6 +916,7 @@
         let mvpAdminActual = null;
         let jugadoresRankingActuales = [];
         let posicionesJornadaActual = new Map();
+        let nombresJornadas = new Map();
         let mvpPrediccionBorrador = null;
         let mvpVotoBorrador = null;
         let ultimaJornadaResumen = null;
@@ -1015,16 +1016,20 @@
                 sb.from('estado_juego').select('*').eq('id', 1).maybeSingle(),
                 sb.from('jornadas').select('*').neq('estado', 'liquidada')
                     .order('id', { ascending: false }).limit(1).maybeSingle(),
-                sb.from('partidos_historicos').select('*').order('fecha', { ascending: false }).limit(100)
+                sb.from('partidos_historicos').select('*').order('fecha', { ascending: false }).limit(100),
+                sb.from('jornadas').select('id,nombre').order('id', { ascending: true })
             ];
 
-            const [stRes, rkRes, clasifRes, estadoRes, jornadaRes, historicoPartidosRes] = await Promise.all(basePromises);
+            const [stRes, rkRes, clasifRes, estadoRes, jornadaRes, historicoPartidosRes, jornadasCatalogoRes] = await Promise.all(basePromises);
 
             if (stRes.error) console.error(stRes.error);
             if (rkRes.error) console.error(rkRes.error);
             if (clasifRes.error) console.error(clasifRes.error);
             if (jornadaRes.error) console.error(jornadaRes.error);
             if (historicoPartidosRes.error) console.error(historicoPartidosRes.error);
+            if (jornadasCatalogoRes.error) console.error(jornadasCatalogoRes.error);
+
+            nombresJornadas = new Map((jornadasCatalogoRes.data || []).map(j => [Number(j.id), String(j.nombre || `Jornada ${j.id}`)]));
 
             const st = stRes.data || [];
             estadisticasActuales = st;
@@ -1511,7 +1516,7 @@
                         <div class="results-match-top">
                             <div>
                                 <b>Detrónia vs ${escapeHtml(p.rival || 'Rival')}</b>
-                                <div class="results-match-meta">Jornada ${numero(p.jornada_id)} · ${escapeHtml(fechaLocal(p.fecha))}</div>
+                                <div class="results-match-meta">${escapeHtml(nombreVisibleJornada(p.jornada_id))} · ${escapeHtml(fechaLocal(p.fecha))}</div>
                             </div>
                             <div class="results-match-score">${numero(p.goles_equipo)} - ${numero(p.goles_rival)}</div>
                         </div>
@@ -2140,6 +2145,11 @@
             await refrescar();
         }
 
+        function nombreVisibleJornada(id) {
+            const n = nombresJornadas.get(Number(id));
+            return n || `Jornada ${numero(id)}`;
+        }
+
         function tarjetaApuesta(a, esHistorial = false) {
             const selecciones = a.apuesta_selecciones || [];
             const estado = String(a.estado || 'pendiente').toLowerCase();
@@ -2152,7 +2162,7 @@
                 <div class="bet-card">
                     <div class="bet-head">
                         <div>
-                            <b>Jornada ${numero(a.jornada_id)} · Cuota ${cuotaTexto(a.cuota_total)}</b>
+                            <b>${escapeHtml(nombreVisibleJornada(a.jornada_id))} · Cuota ${cuotaTexto(a.cuota_total)}</b>
                             ${fecha ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(fecha)}</div>` : ''}
                         </div>
                         <span class="status status-${escapeHtml(estado)}">${escapeHtml(estado)}</span>
